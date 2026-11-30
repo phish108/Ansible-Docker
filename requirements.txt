@@ -3,7 +3,7 @@ PyYAML==6.0.3
 # needed for JsonPath queries
 jmespath==1.1.0
 # Helpers for password hashing filters 
-passlib==1.7.4
+passlib==1.9.5
 bcrypt==5.0.0
 argon2-cffi==25.1.0
 cryptography==50.0.2
