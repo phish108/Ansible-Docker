@@ -1,5 +1,5 @@
 ansible==15.0.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 # needed for JsonPath queries
 jmespath==1.1.0
 # Helpers for password hashing filters 
