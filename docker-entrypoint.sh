@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 set -e
 # activate extended globbing (deactivated by default)
-set -s extglobs
+shopt -s extglobs
 
 # Solution from: https://stackoverflow.com/questions/18880024/start-ssh-agent-on-login
 eval $(ssh-agent | sed 's/^echo/#echo/')
