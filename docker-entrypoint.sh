@@ -11,13 +11,13 @@ KEYPATH=""
 # check for ssh keys in preset paths, first match wins
 for tempKEYPATH in "/sshkeys" "/keys" "/ansible/keys"
 do
-    if [[ -d $tempKEYPATH ]]
+    if [[ -d ${tempKEYPATH} ]]
     then
-        if [[ -z $KEYPATH ]]
+        if [[ -z ${KEYPATH} ]]
         then
-            KEYPATH="$tempKEYPATH"
+            KEYPATH="${tempKEYPATH}"
         else
-            echo "Warning: Multiple key paths found, using $KEYPATH and ignoring $tempKEYPATH"
+            echo "Warning: Multiple key paths found, using ${KEYPATH} and ignoring ${tempKEYPATH}"
         fi
     fi
 done
@@ -47,27 +47,27 @@ then
     fi
 
     # The additional locations are only meaningful if the inventory root dir exists.
-    FILES="$FILES /inventory/Inventory /inventory/INVENTORY /inventory/inventory /inventory/MAIN /inventory/Main /inventory/main"
+    FILES="${FILES} /inventory/Inventory /inventory/INVENTORY /inventory/inventory /inventory/MAIN /inventory/Main /inventory/main"
 fi 
 
-if [[ -z $KEYPATH ]]
+if [[ -z ${KEYPATH} ]]
 then
     echo "No ssh-keys path found, not adding any keys."
     echo "If you want to add private ssh keys, mount them to /sshkeys or /keys"
 else
-    echo "Adding ssh keys from $KEYPATH"
+    echo "Adding ssh keys from ${KEYPATH}"
     ssh-add $(find ${KEYPATH}/* ! -name config ! -name '*.pub' ! -name known_hosts ! -name authorized_keys ! -name *.old ! -name .* )
 fi
 
 # Find an inventory
-for FILE in $FILES
+for FILE in ${FILES}
 do
-    for EXT in $EXTS
+    for EXT in ${EXTS}
     do
-        if [[ -f "${FILE}.$EXT" ]]
+        if [[ -f "${FILE}.${EXT}" ]]
         then
             INVENTORYP="-i"
-            INVENTORY="${FILE}.$EXT"
+            INVENTORY="${FILE}.${EXT}"
         fi
     done
 done 
@@ -75,9 +75,9 @@ done
 # Find a playbook
 PB_PREFIX="PLAYBOOK MAIN Playbook Main playbook main"
 
-for FILE in $PB_PREFIX
+for FILE in ${PB_PREFIX}
 do
-    for EXT in $EXTS
+    for EXT in ${EXTS}
     do
         if [[ -f "/ansible/${FILE}.${EXT}" ]]
         then
@@ -97,9 +97,9 @@ fi
 # Handle the ping command if requested
 if [[ "$@" = "ping" ]]
 then
-    if [[ ! -z $INVENTORY ]] 
+    if [[ ! -z ${INVENTORY} ]] 
     then
-        exec "ansible" $INVENTORYP "$INVENTORY" "-m" "ping" "all"
+        exec "ansible" ${INVENTORYP} "${INVENTORY}" "-m" "ping" "all"
     fi
 
     echo "no inventory to ping against"
@@ -107,13 +107,13 @@ then
 fi
 
 # If no arguments are given, and no playbook is found, open a bash shell
-[[ -z "$@" ]] && [[ -z $PLAYBOOK ]] && exec "/bin/bash"
+[[ -z "$@" ]] && [[ -z ${PLAYBOOK} ]] && exec "/bin/bash"
 
 ## Run Ansible-Playbook
 
-[[ ! -z $PLAYBOOK ]] && exec "ansible-playbook" $BECOME $INVENTORYP "$INVENTORY" "$@" $PLAYBOOK
+[[ ! -z ${PLAYBOOK} ]] && exec "ansible-playbook" ${BECOME} ${INVENTORYP} "${INVENTORY}" "$@" ${PLAYBOOK}
 
-[[ ! -z $INVENTORY ]] && exec "ansible-playbook" $BECOME $INVENTORYP "$INVENTORY" "$@"
+[[ ! -z ${INVENTORY} ]] && exec "ansible-playbook" ${BECOME} ${INVENTORYP} "${INVENTORY}" "$@"
 
 # Otherwise run ansible directly with the given arguments
 exec "ansible" "$@"
