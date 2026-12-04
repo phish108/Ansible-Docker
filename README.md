@@ -154,6 +154,3 @@ You can include your private keys in the ```/sshkeys```, the ``/keys``, the ```/
 
 Note that if your private keys are password protected, you need to enter (all) your key passwords before the container runs. Therefore, it is recommended to have a separate folder with special deployment keys. 
 
-### Final Remarks 
-
-This container is based on ubuntu 22.04 (jammy) and comes with a minimal setup that includes ansible plus a few useful tools. 
