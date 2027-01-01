@@ -91,11 +91,17 @@ done
 
 ## Bypass Commands
 
+# If no arguments are given, and no playbook is found, open a bash shell
+[[ -z "$@" ]] && [[ -z ${PLAYBOOK} ]] && exec "/bin/bash"
+
 # Bypass to bash on request (usefull for debugging)
-if [[ "$@" = "shell" ]] || [[ "$@" = "bash" ]] || [[ "$@" = "sh" ]] || [[ "$@" = "/bin/bash" ]] || [[ "$@" = "/bin/sh" ]]  
-then 
-    exec "/bin/bash"
-fi
+case "$@" in
+    "shell" | "sh" | "bash" | "/bin/bash" | "/bin/sh" | "/usr/bin/bash")
+        exec "/bin/bash"
+        ;;
+    *)
+        ;;
+esac
 
 # Handle the ping command if requested
 if [[ "$@" = "ping" ]]
@@ -108,9 +114,6 @@ then
     echo "no inventory to ping against"
     exit 1
 fi
-
-# If no arguments are given, and no playbook is found, open a bash shell
-[[ -z "$@" ]] && [[ -z ${PLAYBOOK} ]] && exec "/bin/bash"
 
 ## Run Ansible-Playbook
 

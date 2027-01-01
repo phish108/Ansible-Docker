@@ -1,7 +1,7 @@
 FROM python:3.15-trixie
 
 # Starting from Ansible Version > 7.1, this will use the dashed number to indicate the image build.
-ARG VERSION_TAG=15.0.0-1
+ARG VERSION_TAG=15.1.0-3
 
 LABEL maintainer="phish108 <cpglahn@gmail.com>"
 
@@ -11,6 +11,7 @@ LABEL org.opencontainers.image.source=https://github.com/phish108/Ansible-Docker
 USER root
 
 COPY requirements.txt /tmp/requirements.txt
+COPY deb-backports.sources /etc/apt/sources.list.d/deb-backports.sources
 
 # This command installs some system dependencies of ansible
 # then all requirements and finally removes the package tools and 
@@ -20,7 +21,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive \
     apt-get install -y --no-install-recommends \
-      openssh-client \
+      openssh-client/trixie-backports \
       less \
       libffi-dev \
     && \
