@@ -133,7 +133,7 @@ If `/ansible/main.yaml` or `/ansible/playbook.yaml` are present, then the contai
 docker run -it --rm \
            -v ~/.ssh:/sshkeys \
            -v ${my_inventory}:/ansible \
-           ghcr.io/phish108/ansible-docker:15.1.0-3
+           ghcr.io/phish108/ansible-docker:9.1.0-3
 ```
 
 When both files exists, then the container always uses `/ansible/main.yaml`.
