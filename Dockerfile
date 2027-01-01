@@ -26,7 +26,7 @@ RUN apt-get update && \
       libffi-dev \
     && \
     apt-get clean && \
-	apt-get autoremove && \
+	apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* \
     && \
     mkdir -p /ansible /etc/ansible /tmp/ssh/ && \
